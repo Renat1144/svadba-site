@@ -325,3 +325,29 @@ main{
  .garden-east{right:-22%}
  .venue-flower{bottom:-12%}
 }
+
+/* Greeting and guest wishes */
+.greeting{padding-bottom:clamp(52px,6vw,84px)}
+.greeting p,.details p{max-width:620px;text-wrap:balance;line-height:1.75}
+.details .inner{width:min(100% - 64px,1100px)}
+.details h3.script{font-size:clamp(42px,4.7vw,68px);margin-top:clamp(48px,5vw,76px)}
+.wishes-flower{top:-12%;right:-6%;width:min(32vw,460px);transform:rotate(196deg);opacity:.54}
+.wishes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin:38px auto 0}
+.wishes li{padding:0 clamp(16px,2vw,34px)}
+.wishes li+li{border-left:1px solid #4d131237}
+.wishes svg{width:55px;margin:auto;color:var(--wine);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wishes p{margin:18px auto 0;font-size:clamp(16px,1.3vw,18px);line-height:1.65;text-wrap:pretty}
+@media(max-width:900px){
+ .wishes{grid-template-columns:1fr;margin-top:24px;gap:26px;max-width:480px}
+ .wishes li{padding:0}
+ .wishes li+li{border:0}
+ .wishes p{margin-top:10px;text-wrap:balance}
+ .wishes svg{width:46px}
+ .wishes-flower{width:42vw;right:-16%;top:-5%}
+ .details .inner,.greeting{width:min(100% - 44px,620px)}
+ .details h3.script{font-size:clamp(35px,10.6vw,54px)}
+ .greeting p,.details> .inner>p{margin-top:22px;line-height:1.65}
+ .greeting{padding-bottom:38px}
+ .date .rosette{top:12px}
+ .closing .end-right{top:-8%}
+}
