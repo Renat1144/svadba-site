@@ -1,28 +1,11 @@
 'use strict';
-// Пустые элементы скрыты до получения материалов.
-const invitation = {
-  greeting: {address: '', names: '', message: ''},
-  notes: {flowers: '', outfit: '', mood: ''}
-};
-
-const greeting = document.querySelector('.greeting');
-const {address, names, message} = invitation.greeting;
+// До персонализации используется общее обращение из HTML.
+const invitation = {greeting: {address: '', names: ''}};
+const {address, names} = invitation.greeting;
 if (address && names) {
   const recipient = document.createElement('em');
   recipient.textContent = names;
-  greeting.querySelector('h2').replaceChildren(address + ' ', recipient);
-}
-if (message || (address && names)) {
-  greeting.querySelector('p').textContent = message;
-  greeting.hidden = false;
-}
-
-for (const note of Object.values(invitation.notes)) {
-  if (!note) continue;
-  const paragraph = document.createElement('p');
-  paragraph.textContent = note;
-  document.querySelector('[data-notes]').append(paragraph);
-  document.querySelector('.details').hidden = false;
+  document.querySelector('.greeting h2').replaceChildren(address + ' ', recipient);
 }
 
 const target = Date.parse(document.querySelector('.date time').dateTime);
