@@ -6,12 +6,15 @@
   <meta name="theme-color" content="#faf8ef">
   <meta name="robots" content="noindex,nofollow">
   <title>Карлен и Наталья · 24 июля 2027 · Приглашение на свадьбу</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="invitation.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=photos1">
+  <script src="invitation.js?v=photos1" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <filter id="wine-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values=".127 .430 .043 0 .400  .18 .605 .065 0 .150  .18 .605 .065 0 .150  0 0 0 1 0"/>
+      </filter>
       <g id="sprig" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round">
         <path d="M37 68Q6 54 16 22M14 39Q8 31 5 29M19 54L24 42M29 63L31 55M14 33L21 23"/>
         <path d="M16 23C14 17 20 10 25 7Q24 17 16 23ZM14 38Q3 36 2 24Q10 26 14 38ZM16 49Q5 47 4 38Q13 40 16 49ZM24 59Q14 61 10 52Q20 51 24 59ZM18 53C15 45 21 41 25 37Q25 47 18 53ZM27 62Q20 53 33 49Q33 55 27 62ZM14 34C15 26 21 23 25 21Q24 29 14 34Z"/>
@@ -47,11 +50,13 @@
         </h1>
         <time datetime="2027-07-24" class="date-line">24<span>.</span>07<span>.</span>2027</time>
       </div>
+      <figure class="photo portrait opening">
+        <img src="couple.webp" width="1600" height="1328" alt="Карлен и Наталья" fetchpriority="high">
+      </figure>
       <a href="#invitation" class="scroll" aria-label="Перейти к приглашению"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </header>
 
     <div id="invitation">
-      <figure class="photo portrait" data-photo="opening" hidden></figure>
       <section class="greeting" hidden>
         <h2>Дорогие <em>гости!</em></h2>
         <p></p>
@@ -76,7 +81,9 @@
       <div class="botanical lily venue-flower" aria-hidden="true"></div>
       <div class="inner">
         <h2>Место <em>проведения</em></h2>
-        <figure class="photo estate" data-photo="estate" hidden></figure>
+        <figure class="photo estate">
+          <img src="estate.webp" width="640" height="438" alt="Сад и белая веранда усадьбы «Лесной берег»" loading="lazy">
+        </figure>
         <h3>Усадьба «Лесной берег»</h3>
         <p>Белоснежная веранда</p>
         <address>Москва, ул. Свободы, 78Бс1</address>
@@ -130,7 +137,9 @@
       <div class="inner">
         <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
         <h2>Увидимся <em>на свадьбе!</em></h2>
-        <figure class="photo portrait" data-photo="closing" hidden></figure>
+        <figure class="photo portrait">
+          <img src="couple.webp" width="1600" height="1328" alt="Карлен и Наталья" loading="lazy">
+        </figure>
         <a class="to-top" href="#top" aria-label="Вернуться к началу"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </footer>

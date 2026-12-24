@@ -1,26 +1,9 @@
 'use strict';
 // Пустые элементы скрыты до получения материалов.
-// Для фотографий укажите относительный путь к файлу в assets.
 const invitation = {
-  photos: {opening: '', estate: '', closing: ''},
   greeting: {address: '', names: '', message: ''},
   notes: {flowers: '', outfit: '', mood: ''}
 };
-
-const photoDescriptions = {
-  opening: 'Карлен и Наталья',
-  estate: 'Белоснежная веранда усадьбы «Лесной берег»',
-  closing: 'Карлен и Наталья'
-};
-for (const frame of document.querySelectorAll('[data-photo]')) {
-  const key = frame.dataset.photo;
-  if (!invitation.photos[key]) continue;
-  const image = new Image();
-  image.alt = photoDescriptions[key];
-  image.onload = () => { frame.hidden = false; };
-  frame.append(image);
-  image.src = invitation.photos[key];
-}
 
 const greeting = document.querySelector('.greeting');
 const {address, names, message} = invitation.greeting;
