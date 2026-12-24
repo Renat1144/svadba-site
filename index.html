@@ -13,8 +13,8 @@
       history.replaceState(history.state, '', location.href.split('#')[0]);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=garden1">
-  <script src="invitation.js?v=photos1" defer></script>
+  <link rel="stylesheet" href="style.css?v=guests1">
+  <script src="invitation.js?v=guests1" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -108,9 +108,9 @@
     </header>
 
     <div id="invitation">
-      <section class="greeting" hidden>
+      <section class="greeting">
         <h2>Дорогие <em>гости!</em></h2>
-        <p></p>
+        <p>Совсем скоро состоится день нашей свадьбы, и мы будем счастливы разделить этот день вместе с вами! Ваше присутствие сделает наш праздник еще более теплым и радостным.</p>
       </section>
       <section class="date section">
 <svg class="rosette" aria-hidden="true" viewBox="0 0 220 50"><use href="#garland"/></svg>
@@ -185,10 +185,34 @@
       </div>
     </section>
 
-    <section class="details section" hidden>
+    <section class="details section">
+      <svg class="rosette" aria-hidden="true" viewBox="0 0 220 50"><use href="#garland"/></svg>
+      <div class="botanical jasmine wishes-flower" aria-hidden="true"></div>
       <div class="inner">
-        <h2>Детали <em>Дресс-код</em></h2>
-        <div data-notes></div>
+        <h2>Дресс-код</h2>
+        <p>Мы очень ждём и готовимся к нашему незабываемому дню! Поддержите нас вашими улыбками и тёплой атмосферой, а также красивыми и праздничными нарядами. Будем рады, если вы присоединитесь к коктейльному дресс-коду.</p>
+        <h3 class="script">Наши пожелания</h3>
+        <ul class="wishes">
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <use href="#flower" transform="translate(30 20) scale(.74)"/>
+              <path d="M30 37Q37 45 29 60M32 51Q19 50 14 35Q29 36 32 51ZM32 54Q31 39 51 35Q45 50 32 54Z"/>
+            </svg>
+            <p>Не дарите нам цветы — они, скорее всего, не переживут этот вечер. А вот ваши тёплые пожелания мы сохраним в памяти надолго!</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M22 13V4M42 13V4M32 15Q26 7 20 14L26 27Q17 36 10 54Q32 63 54 54Q47 36 38 27L44 14Q38 7 32 15ZM26 27H38M26 30H38M29 34L22 54M35 34L42 54"/>
+            </svg>
+            <p>Просим вас оставить белый цвет для невесты. Любые другие оттенки будут прекрасным выбором для вашего праздничного образа.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M26 55C19 46 3 39 5 26C7 16 19 14 26 24C32 14 46 15 47 27C48 37 34 47 26 55ZM47 3Q48 13 57 13Q48 14 47 23Q46 14 37 13Q46 12 47 3ZM54 35V46M49 40H59M14 5V13M10 9H18"/>
+            </svg>
+            <p>Приходите с улыбками и хорошим настроением! Не стесняйтесь танцевать, веселиться и быть собой. Давайте вместе сделаем этот вечер ярким и атмосферным.</p>
+          </li>
+        </ul>
       </div>
     </section>
     <footer class="closing section">
