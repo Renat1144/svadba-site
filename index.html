@@ -6,6 +6,13 @@
   <meta name="theme-color" content="#faf8ef">
   <meta name="robots" content="noindex,nofollow">
   <title>Карлен и Наталья · 24 июля 2027 · Приглашение на свадьбу</title>
+  <script>
+    // Start on the cover before the browser restores a scroll position or follows an old anchor.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash === '#venue' || location.hash === '#invitation') {
+      history.replaceState(history.state, '', location.href.split('#')[0]);
+    }
+  </script>
   <link rel="stylesheet" href="style.css?v=map1">
   <script src="invitation.js?v=photos1" defer></script>
 </head>
