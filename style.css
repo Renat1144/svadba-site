@@ -90,7 +90,16 @@ h2:has(em){padding-right:1em}
 .photo{margin:0 auto;overflow:hidden;position:relative;outline:1px solid var(--line);outline-offset:9px}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .portrait{width:min(68vw,420px);aspect-ratio:4/5;border-radius:50% 50% 4px 4px;margin-top:90px}
-.estate{width:min(100% - 24px,640px);aspect-ratio:640/438;border-radius:50% 50% 0 0/24% 24% 0 0;margin-top:48px}
+.venue .inner{width:min(100% - 44px,1080px)}
+.venue-media{display:grid;grid-template-columns:1.26fr 1fr;gap:clamp(34px,4vw,60px);margin:48px 12px 0}
+.venue-media .photo{width:100%;min-width:0}
+.estate{aspect-ratio:640/438;border-radius:50% 50% 0 0/24% 24% 0 0}
+.venue-map{align-self:stretch;border-radius:6px;background:var(--paper);z-index:6}
+.venue-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:760px){
+  .venue-media{grid-template-columns:1fr;max-width:560px;width:calc(100% - 24px);margin-inline:auto}
+  .venue-map{height:clamp(230px,60vw,320px)}
+}
 .date .script{margin-top:5px}
 .date-flower{width:min(32vw,480px);bottom:-12%;left:-6%;transform:rotate(2deg);opacity:.51}
 .twin{inset:-12% -6% auto auto;transform:rotate(182deg)}
@@ -119,7 +128,7 @@ address{font-style:normal}
 .end-left{width:min(42vw,575px);bottom:-42%;left:-8%;transform:rotate(4deg)}
 .end-right{width:min(35vw,510px);right:-6%;top:-19%;transform:rotate(175deg)}
 .closing .portrait{margin-top:52px;border-radius:50%;aspect-ratio:1}
-.closing .portrait img{filter:grayscale(1);transform:scale(1.21);transform-origin:42% 34%;object-position:38% center}
+.closing .portrait img{transform:scale(1.21);transform-origin:42% 34%;object-position:38% center}
 #invitation{scroll-margin-top:0}
 .photo{box-shadow:0 12px 35px #51272115}
 .photo img{object-position:40% center}
