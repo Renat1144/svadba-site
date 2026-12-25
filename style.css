@@ -74,7 +74,7 @@ main{
 img{display:block;width:100%;height:auto}
 .spoken{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
 [data-display]{display:block;font-family:var(--serif);font-weight:400;text-transform:uppercase}
-[data-display] svg{display:block;max-width:100%;height:auto;overflow:visible;margin:auto;fill:currentColor;fill-rule:evenodd;stroke:currentColor;stroke-width:.4}
+[data-display] svg{display:block;max-width:100%;height:auto;overflow:visible;margin:auto;fill:currentColor;fill-rule:nonzero;stroke:currentColor;stroke-width:.4;stroke-linejoin:round}
 h2{font:400 clamp(25px,7vw,50px)/1.15 var(--serif)}
 h2 span[data-display]+span{margin-top:.39em}
 em,.script{display:block;font:400 clamp(38px,10.5vw,68px)/1.24 var(--script);color:var(--wine);text-transform:none}
