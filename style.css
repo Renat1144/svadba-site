@@ -85,7 +85,7 @@ h1 span:last-child{transform:translateY(.43em)}
 .amp{width:3.26em;flex:none;margin-inline:-.14em;position:relative;color:var(--wine);z-index:1}
 .bouquet{
  width:min(95%,556px);aspect-ratio:2;margin:16px auto 8px;
- background:url("assets/cover-lilies.webp") center/contain no-repeat;
+ background:url("assets/cover-lilies.webp?v=engraved25") center/contain no-repeat;
  opacity:.54;mix-blend-mode:multiply;
 }
 .date-line{display:block;color:var(--wine);font:500 clamp(31px,8.5vw,56px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums;margin:4px auto .85em}
