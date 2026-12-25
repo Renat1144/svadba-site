@@ -13,8 +13,8 @@
       history.replaceState(history.state, '', location.href.split('#')[0]);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=guests1">
-  <script src="invitation.js?v=guests1" defer></script>
+  <link rel="stylesheet" href="style.css?v=paper25">
+  <script src="invitation.js?v=paper25" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -65,51 +65,31 @@
       <filter id="wine-ink" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values=".127 .430 .043 0 .400  .18 .605 .065 0 .150  .18 .605 .065 0 .150  0 0 0 1 0"/>
       </filter>
-      <g id="sprig" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M37 68Q6 54 16 22M14 39Q8 31 5 29M19 54L24 42M29 63L31 55M14 33L21 23"/>
-        <path d="M16 23C14 17 20 10 25 7Q24 17 16 23ZM14 38Q3 36 2 24Q10 26 14 38ZM16 49Q5 47 4 38Q13 40 16 49ZM24 59Q14 61 10 52Q20 51 24 59ZM18 53C15 45 21 41 25 37Q25 47 18 53ZM27 62Q20 53 33 49Q33 55 27 62ZM14 34C15 26 21 23 25 21Q24 29 14 34Z"/>
-      </g>
-      <symbol id="crest" viewBox="0 0 98 77">
-        <use href="#sprig"/><use href="#sprig" transform="translate(98 0) scale(-1 1)"/>
-        <text x="29" y="46" font-family="Cormorant,serif" font-size="38" font-weight="400" fill="currentColor">К</text>
-        <text x="46" y="55" font-family="Cormorant,serif" font-size="38" font-weight="400" fill="currentColor">Н</text>
-        <path d="M49 65L52 69L49 73L46 69Z" fill="currentColor"/>
-      </symbol>
+
       <symbol id="bud" viewBox="0 0 60 40">
         <path d="M30 38C29 20 40 21 30 3C20 21 31 20 30 38ZM30 38Q25 20 12 16Q17 31 30 38Q43 31 48 16Q35 20 30 38ZM30 38Q14 37 4 28Q18 28 30 38Q42 28 56 28Q46 37 30 38Z" stroke="currentColor" stroke-width="1" fill="none"/>
       </symbol>
-      <symbol id="arrow" viewBox="0 0 24 36">
-        <path d="M12 2V33M3 23L12 33L21 23" stroke="currentColor" stroke-width="1.25" fill="none"/>
-      </symbol>
+
     </defs>
   </svg>
   <main>
     <header class="cover" id="top">
-<svg class="shoot shoot-a" aria-hidden="true" viewBox="0 0 210 430"><use href="#trail"/></svg><svg class="shoot shoot-b" aria-hidden="true" viewBox="0 0 210 430"><use href="#trail"/></svg>
-      <div class="border" aria-hidden="true"></div>
-      <div class="botanical lily left" aria-hidden="true"></div>
-      <div class="botanical lily right" aria-hidden="true"></div>
-      <div class="botanical jasmine top" aria-hidden="true"></div>
-      <div class="botanical jasmine bottom" aria-hidden="true"></div>
-      <div class="cover-content">
-        <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
-        <p class="eyebrow">Приглашение на свадьбу</p>
-        <h1 aria-label="Карлен и Наталья">
-          <span>Карлен</span>
-          <span class="amp" aria-hidden="true">&amp;</span>
-          <span>Наталья</span>
-        </h1>
-        <time datetime="2027-07-24" class="date-line">24<span>.</span>07<span>.</span>2027</time>
-      </div>
-      <figure class="photo portrait opening">
-        <img src="couple.webp" width="1600" height="1328" alt="Карлен и Наталья" fetchpriority="high">
-      </figure>
-      <a href="#invitation" class="scroll" aria-label="Перейти к приглашению"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h1 aria-label="Карлен и Наталья">
+        <span data-display>Карлен</span>
+        <svg class="amp" aria-hidden="true" viewBox="0 0 128 136">
+          <path d="M118 83C101 106 76 129 65 121C48 108 81 53 89 32C102-4 74-1 52 38C27 82 4 120 18 126C39 137 99 56 113 54C131 51 115 73 98 68C66 60 17 74 9 99C1 124 26 134 50 114" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span data-display>Наталья</span>
+      </h1>
+      <div class="bouquet" aria-hidden="true"><div class="botanical lily"></div><div class="botanical jasmine"></div></div>
+      <time datetime="2027-07-24" class="date-line">24.07.2027</time>
+      <p class="eyebrow"><span data-display>Приглашение</span> <span data-display>на свадьбу</span></p>
+      <figure class="opening"><img src="assets/couple-cut.webp" width="1600" height="1328" alt="Карлен и Наталья" fetchpriority="high"></figure>
     </header>
 
     <div id="invitation">
       <section class="greeting">
-        <h2>Дорогие <em>гости!</em></h2>
+        <h2><span data-display id="salute">Дорогие</span> <em id="recipient">гости!</em></h2>
         <p>Совсем скоро состоится день нашей свадьбы, и мы будем счастливы разделить этот день вместе с вами! Ваше присутствие сделает наш праздник еще более теплым и радостным.</p>
       </section>
       <section class="date section">
@@ -117,7 +97,7 @@
         <div class="botanical jasmine date-flower" aria-hidden="true"></div>
         <div class="botanical jasmine date-flower twin" aria-hidden="true"></div>
         <div class="inner">
-          <h2>Дата</h2>
+          <h2 data-display>Дата</h2>
           <time class="script" datetime="2027-07-24T15:00:00+03:00">24 июля 2027 года</time>
           <div class="countdown" role="timer" aria-label="До сбора гостей" hidden>
             <div><b></b><small>дней</small></div>
@@ -132,32 +112,19 @@
     <section class="venue section" id="venue">
 <svg class="rosette" aria-hidden="true" viewBox="0 0 220 50"><use href="#garland"/></svg><svg class="shoot shoot-c" aria-hidden="true" viewBox="0 0 210 430"><use href="#trail"/></svg><div class="botanical jasmine garden-east" aria-hidden="true"></div>
       <div class="botanical lily venue-flower" aria-hidden="true"></div>
+      <img src="estate.webp" class="estate" width="640" height="438" alt="Сад и белая веранда усадьбы «Лесной берег»" loading="lazy">
       <div class="inner">
-        <h2>Место <em>проведения</em></h2>
-        <div class="venue-media">
-          <figure class="photo estate">
-            <img src="estate.webp" width="640" height="438" alt="Сад и белая веранда усадьбы «Лесной берег»" loading="lazy">
-          </figure>
-          <div class="photo venue-map">
-            <iframe title="Усадьба «Лесной берег» на Яндекс Картах" loading="lazy" allowfullscreen
-              src="https://yandex.ru/map-widget/v1/?ll=37.436284%2C55.875704&amp;z=16&amp;pt=37.436284%2C55.875704%2Cpm2rdm&amp;l=map"></iframe>
-          </div>
-        </div>
-        <h3>Усадьба «Лесной берег»</h3>
-        <p>Белоснежная веранда</p>
+        <h2><span data-display>Место</span> <span data-display>проведения</span></h2>
+        <h3>Усадьба «Лесной берег»<br>Белоснежная веранда</h3>
         <address>Москва, ул. Свободы, 78Бс1</address>
-        <a class="map" href="https://yandex.ru/maps/?ll=37.436284%2C55.875704&amp;z=17&amp;pt=37.436284%2C55.875704%2Cpm2rdm" rel="noopener noreferrer" target="_blank">
-          <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 26C9 22 3 16 3 10a9 9 0 1 1 18 0c0 6-6 12-9 16Z"/><circle cx="12" cy="10" r="3.3"/></svg>
-          Открыть в Яндекс Картах
-        </a>
+        <a class="map" href="https://yandex.ru/maps/?ll=37.436284%2C55.875704&amp;z=17&amp;pt=37.436284%2C55.875704%2Cpm2rdm" rel="noopener noreferrer" target="_blank">Посмотреть на карте</a>
       </div>
     </section>
 
     <section class="program section">
 <svg class="shoot shoot-d" aria-hidden="true" viewBox="0 0 210 430"><use href="#trail"/></svg><div class="botanical jasmine garden-west" aria-hidden="true"></div>
       <div class="inner">
-        <div class="ornament" aria-hidden="true"><svg><use href="#bud"/></svg></div>
-        <h2>Программа</h2>
+        <h2 data-display>Программа</h2>
         <ol>
           <li><time datetime="15:00">15:00</time><span>Сбор гостей</span>
             <svg viewBox="0 0 58 54" aria-hidden="true">
@@ -176,11 +143,6 @@
               <path d="M7 36A22 22 0 0 1 51 36ZM2 40H56L48 45H10ZM13 30Q15 23 22 21M29 8V3M40 11L44 5M18 11L14 5"/><circle cx="29" cy="12" r="2.2"/>
             </svg>
           </li>
-          <li><time datetime="23:00">23:00</time><span>Окончание банкета</span>
-            <svg viewBox="0 0 58 54" aria-hidden="true">
-              <path d="M27 5A21 21 0 1 0 49 34A21 21 0 0 1 27 5ZM40 6Q41 16 49 16Q41 17 40 26Q39 17 31 16Q39 16 40 6ZM14 25V35M9 30H19M52 22V28M49 25H55"/>
-            </svg>
-          </li>
         </ol>
       </div>
     </section>
@@ -189,7 +151,7 @@
       <svg class="rosette" aria-hidden="true" viewBox="0 0 220 50"><use href="#garland"/></svg>
       <div class="botanical jasmine wishes-flower" aria-hidden="true"></div>
       <div class="inner">
-        <h2>Дресс-код</h2>
+        <h2 data-display>Дресс-код</h2>
         <p>Мы очень ждём и готовимся к нашему незабываемому дню! Поддержите нас вашими улыбками и тёплой атмосферой, а также красивыми и праздничными нарядами. Будем рады, если вы присоединитесь к коктейльному дресс-коду.</p>
         <h3 class="script">Наши пожелания</h3>
         <ul class="wishes">
@@ -220,12 +182,10 @@
       <div class="botanical lily end-left" aria-hidden="true"></div>
       <div class="botanical jasmine end-right" aria-hidden="true"></div>
       <div class="inner">
-        <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
-        <h2>Увидимся <em>на свадьбе!</em></h2>
-        <figure class="photo portrait">
-          <img src="closing.webp" width="1152" height="1152" alt="Карлен и Наталья" loading="lazy">
+        <h2><span data-display>Увидимся</span> <span data-display>на свадьбе!</span></h2>
+        <figure class="farewell">
+          <img src="assets/closing-cut.webp" width="1152" height="1152" alt="Карлен и Наталья" loading="lazy">
         </figure>
-        <a class="to-top" href="#top" aria-label="Вернуться к началу"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </footer>
   </main>

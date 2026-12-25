@@ -1,12 +1,76 @@
 'use strict';
-// До персонализации используется общее обращение из HTML.
-const invitation = {greeting: {address: '', names: ''}};
-const {address, names} = invitation.greeting;
-if (address && names) {
-  const recipient = document.createElement('em');
-  recipient.textContent = names;
-  document.querySelector('.greeting h2').replaceChildren(address + ' ', recipient);
+function guestFromHash(hash) {
+ const m=/^#g=([fmp])([A-Za-z0-9_-]{2,240})$/.exec(hash);
+ if (!m) return null;
+ try {
+  const raw=atob(m[2].replace(/-/g,'+').replace(/_/g,'/'));
+  const name=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(raw,c=>c.charCodeAt(0)));
+  if(!/^[А-ЯЁа-яё-]+(?: [А-ЯЁа-яё-]+){0,6}$/u.test(name))return null;
+  return {salute:{f:'Дорогая',m:'Дорогой',p:'Дорогие'}[m[1]],name};
+ } catch {return null}
 }
+// Hand-lettered display capitals. Keep text for accessibility.
+const stem='M0 0H12V100H0Z';
+const letters={
+ А:[95,'M0 100L42 0H53L95 100H82L43 6L3 100ZM15 68H75V70H15Z'],
+ Б:[77,stem+'M10 0H70V2H10ZM10 42H40C89 42 89 100 40 100H10V98H38C72 98 72 44 38 44H10Z'],
+ В:[78,stem+'M10 0H39C80 0 81 39 48 45C89 47 88 100 42 100H10V98H39C74 98 72 46 39 46H10V44H36C65 44 65 2 36 2H10Z'],
+ Г:[63,stem+'M10 0H63V2H10Z'],
+ Д:[103,'M0 98H9L45 0H57L95 98H103V117H100V100H3V117H0ZM12 98H82L46 5Z'],
+ Е:[67,stem+'M10 0H67V2H10ZM10 47H59V49H10ZM10 98H67V100H10Z'],
+ И:[84,stem+'M72 0H84V100H72ZM12 96L72 0V4L12 100Z'],
+ К:[82,stem+'M11 49L72 0H76L19 46L83 100H65L11 53Z'],
+ Л:[94,'M0 100L42 0H53L94 100H81L43 5L3 100Z'],
+ М:[105,stem+'M10 0H12L54 86L94 0H105V100H93V8L51 100H48L10 20Z'],
+ Н:[84,stem+'M72 0H84V100H72ZM10 47H74V49H10Z'],
+ О:[104,'M52-1C121-1 121 101 52 101C-17 101-17-1 52-1ZM52 1C-1 1-1 99 52 99C105 99 105 1 52 1Z'],
+ П:[84,stem+'M10 0H84V100H72V2H10Z'],
+ Р:[76,stem+'M10 0H37C88 0 88 60 37 60H10V58H35C69 58 69 2 35 2H10Z'],
+ С:[94,'M93 17C64-13 13-1 13 50S65 113 93 81V85C62 116 0 102 0 50S62-16 93 13Z'],
+ Т:[82,'M0 0H82V2H47V100H35V2H0Z'],
+ У:[94,'M0 0H14L52 72L90 0H93L43 94Q36 108 20 106V103Q35 105 41 92L46 84Z'],
+ Ш:[128,stem+'M58 0H70V98H116V0H128V100H10V98H58Z'],
+ Ь:[76,stem+'M10 40H38C88 40 88 100 38 100H10V98H36C70 98 70 42 36 42H10Z'],
+ Я:[78,'M66 2H43C7 2 7 55 43 55H66ZM66 57H43L14 100H0L31 56C-9 49-4 0 43 0H78V100H66Z'],
+ '!':[12,'M0 0H12L7 78H5ZM6 89A6 6 0 1 0 6 101A6 6 0 1 0 6 89Z'],
+ '-':[45,'M0 54H45V57H0Z'],' ':[29,'']
+};
+letters.Й=[84,letters.И[1]+'M20-26Q42-8 64-26Q43 3 20-26Z'];
+function drawTitle(node) {
+ const chars=Array.from(node.textContent.toUpperCase());
+ if(chars.some(c=>!letters[c]))return;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('aria-hidden','true');
+ let x=0;
+ for(const char of chars){
+  const [width,d]=letters[char];
+  if(d){
+   const path=document.createElementNS(svg.namespaceURI,'path');
+   path.setAttribute('transform','translate('+x+' 0)');
+   path.setAttribute('d',d);
+   svg.append(path);
+  }
+  x+=width+9;
+ }
+ svg.setAttribute('viewBox','0 0 '+(x-9)+' 100');
+ svg.style.width=(x-9)/100+'em';
+ const label=document.createElement('span');
+ label.className='spoken';
+ label.textContent=node.textContent;
+ node.replaceChildren(label,svg);
+}
+function greet(){
+ const guest=guestFromHash(location.hash);
+ const title=document.getElementById('salute');
+ title.textContent=guest?.salute||'Дорогие';
+ drawTitle(title);
+ const name=document.getElementById('recipient');
+ name.textContent=(guest?.name||'гости')+'!';
+ name.classList.toggle('long',name.textContent.length>25);
+}
+document.querySelectorAll('[data-display]:not(#salute)').forEach(drawTitle);
+greet();
+window.addEventListener('hashchange',()=>{greet();window.scrollTo({top:0,behavior:'instant'});});
 
 const target = Date.parse(document.querySelector('.date time').dateTime);
 const countdown = document.querySelector('.countdown');
