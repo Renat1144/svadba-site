@@ -1,5 +1,26 @@
 'use strict';
+// Decode readable fragments locally without embedding a guest directory.
+function latinGuest(hash) {
+ const slug=hash.slice(1).toLowerCase();
+ if(!/^[a-z]{2,30}(?:-[a-z]{2,30}){0,3}$/.test(slug) ||
+    ['top','venue','invitation','recipient','salute'].includes(slug)) return null;
+ const parts=slug.split('-');
+ if(parts.length===3)return null;
+ const letters='абцдефгхийклмнопкрстуввкыз';
+ const single=Object.fromEntries(Array.from('abcdefghijklmnopqrstuvwxyz',(c,i)=>[c,letters[i]]));
+ const pairs={shch:'щ',zh:'ж',kh:'х',ts:'ц',ch:'ч',sh:'ш',yo:'ё',yu:'ю',ya:'я',ey:'ей',ia:'ия',x:'кс'};
+ const words=parts.map(part=>{
+  const word=part.replace(/^elv/,'эльв').replace(/^er/,'эр').replace(/olg/,'ольг')
+   .replace(/yane$/,'янэ').replace(/bov$/,'бовь').replace(/rya$/,'рья').replace(/ry$/,'рий')
+   .replace(/shch|zh|kh|ts|ch|sh|yo|yu|ya|ey|ia$|[a-z]/g,c=>pairs[c]||single[c]);
+  return word[0].toUpperCase()+word.slice(1);
+ });
+ const name=words.length===4?words.slice(0,2).join(' ')+' и '+words.slice(2).join(' '):words.join(' и ');
+ const salute=words.length>1?'Дорогие':/[аяь]$/.test(name)?'Дорогая':'Дорогой';
+ return {name,salute};
+}
 function guestFromHash(hash) {
+ if(!hash.startsWith('#g='))return latinGuest(hash);
  const m=/^#g=([fmp])([A-Za-z0-9_-]{2,240})$/.exec(hash);
  if (!m) return null;
  try {
