@@ -429,16 +429,27 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
 .closing .inner{width:100%}
 .closing h2{width:90%;margin:auto}
 .farewell{width:min(100%,680px);margin:0 auto;overflow:hidden}
-.farewell img{margin-top:-20%;mask-image:linear-gradient(90deg,transparent,black 12% 88%,transparent)}
+.farewell img{margin-top:-20%}
+.opening,.farewell{position:relative;z-index:6;isolation:isolate}
+@media(min-width:701px){
+ .farewell img{clip-path:url(#shoulder-edge)}
+ .closing .end-left{left:calc(50% - 360px - min(29vw,350px));bottom:-17%;width:min(36vw,460px)}
+ .closing .end-right{right:calc(50% - 340px - min(22vw,280px));top:auto;bottom:-6%;width:min(32vw,420px);transform:rotate(-12deg)}
+}
 .end-left{bottom:-12%;left:-8%;width:min(45vw,540px)}
 .end-right{top:-12%;right:-10%;width:min(34vw,420px);transform:rotate(175deg)}
 @media(max-width:700px){
  body{font-size:16px}
 
  .details .inner{width:87%}
- .farewell img{mask-image:none}
+ .date-flower{width:35vw}
+ .garden-west{width:37vw}
+ .wishes-flower{width:47vw}
+ .end-left{width:52vw}
+ .end-right{width:39vw}
+ .rosette{width:clamp(124px,28vw,175px)}
  .greeting p,.details>.inner>p{text-align:center;text-wrap:balance}
- .shoot{top:0}
+ .shoot{top:0;width:22vw}
  .program li{padding-block:14px}
  .closing{padding-top:70px}
 }
@@ -450,7 +461,8 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
  .eyebrow{font-size:min(3.7vw,6svh)}
  .opening{grid-area:1/2/5/3;width:100%;max-width:840px}
  .opening img{margin-top:0}
- .cover:after{content:'';position:absolute;z-index:-1;right:-5%;bottom:-6%;width:43vw;aspect-ratio:1;background:var(--spray) center/contain no-repeat;opacity:.63;filter:url(#wine-ink);mix-blend-mode:multiply;transform:rotate(-25deg)}
+ .opening{overflow:visible}
+ .opening:before{content:'';position:absolute;z-index:-1;right:-5%;top:0;width:29%;aspect-ratio:2/3;background:var(--spray) center/contain no-repeat;opacity:.63;filter:url(#wine-ink);transform:rotate(-14deg)}
  .venue .inner{text-align:left;width:min(84%,1050px)}
  .venue [data-display] svg{margin-left:0}
  .venue:before{background:linear-gradient(90deg,#211314da, #1d151583 53%,#23121417)}
@@ -463,6 +475,9 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
+      <clipPath id="shoulder-edge" clipPathUnits="objectBoundingBox">
+        <path d="M0 0H1V.61H.89C.969 .696 .99 .73 .995 .835L1 1H0C.004 .849 .011 .725 .088 .61H0Z"/>
+      </clipPath>
 <g id="leaf" stroke="currentColor" stroke-width=".92" fill="none" stroke-linecap="round">
  <path d="M0 0Q-10-10-4-25T0-44C11-34 16-14 0 0ZM0 0Q6-19 0-40"/>
  <path stroke-width=".6" d="M2-8L-4-19M3-14L9-25M3-19L-2-29M3-25L6-32M1-4L7-12"/>
