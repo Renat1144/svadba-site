@@ -133,6 +133,9 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
 .farewell img{margin-top:-20%}
 .opening,.farewell{position:relative;z-index:6;isolation:isolate}
 @media(min-width:701px){
+ /* Align the original sleeve with the 3000px square portrait crop. */
+ .farewell{display:flow-root;overflow:visible;width:min(86%,680px)}
+ .farewell:before{content:"";position:absolute;z-index:-1;left:-10%;bottom:0;width:20%;height:50%;background:url("assets/sleeve.webp") center/100% 100% no-repeat;clip-path:url(#sleeve-edge)}
  .farewell img{clip-path:url(#shoulder-edge)}
  .closing .end-left{left:calc(50% - 360px - min(29vw,350px));bottom:-17%;width:min(36vw,460px)}
  .closing .end-right{right:calc(50% - 340px - min(22vw,280px));top:auto;bottom:-6%;width:min(32vw,420px);transform:rotate(-12deg)}
@@ -163,7 +166,6 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
  .eyebrow{font-size:min(3.7vw,6svh)}
  .opening{grid-area:1/2/5/3;width:100%;max-width:840px}
  .opening img{margin-top:0}
- .cover:after{content:'';grid-area:1/2/5/3;position:relative;z-index:-1;width:100%;max-width:840px;aspect-ratio:1600/1328;margin:auto;background:var(--spray) right top/27% auto no-repeat;opacity:.63;filter:url(#wine-ink);mix-blend-mode:multiply;pointer-events:none}
  .venue .inner{text-align:left;width:min(84%,1050px)}
  .venue [data-display] svg{margin-left:0}
  .venue:before{background:linear-gradient(90deg,#211314da, #1d151583 53%,#23121417)}
