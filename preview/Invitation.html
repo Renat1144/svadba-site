@@ -442,7 +442,8 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
  body{font-size:16px}
 
  .details .inner{width:87%}
- .date-flower{width:35vw}
+ .date-flower{width:35vw;bottom:-22%}
+ .date-flower.twin{top:-17%;bottom:auto;right:-11%}
  .garden-west{width:37vw}
  .wishes-flower{width:47vw}
  .end-left{width:52vw}
@@ -461,8 +462,7 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
  .eyebrow{font-size:min(3.7vw,6svh)}
  .opening{grid-area:1/2/5/3;width:100%;max-width:840px}
  .opening img{margin-top:0}
- .opening{overflow:visible}
- .opening:before{content:'';position:absolute;z-index:-1;right:-5%;top:0;width:29%;aspect-ratio:2/3;background:var(--spray) center/contain no-repeat;opacity:.63;filter:url(#wine-ink);transform:rotate(-14deg)}
+ .cover:after{content:'';grid-area:1/2/5/3;position:relative;z-index:-1;width:100%;max-width:840px;aspect-ratio:1600/1328;margin:auto;background:var(--spray) right top/27% auto no-repeat;opacity:.63;filter:url(#wine-ink);mix-blend-mode:multiply;pointer-events:none}
  .venue .inner{text-align:left;width:min(84%,1050px)}
  .venue [data-display] svg{margin-left:0}
  .venue:before{background:linear-gradient(90deg,#211314da, #1d151583 53%,#23121417)}
