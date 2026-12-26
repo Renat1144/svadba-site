@@ -13,18 +13,42 @@
       history.replaceState(history.state, '', location.href.split('#')[0]);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=letters25">
+  <link rel="stylesheet" href="style.css?v=garden26">
   <script src="invitation.js?v=latin25" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <clipPath id="shoulder-edge" clipPathUnits="objectBoundingBox">
-        <path d="M0 0H1V.61H.89C.969 .696 .99 .73 .995 .835L1 1H0Z"/>
+      <!-- Contour in photo coordinates. Both shoulders use the same source. -->
+      <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
+        <path transform="scale(.00113636363636 .00185185185185) translate(-100 -40)" d="
+          M119 580 Q134 503 154 438 C158 419 163 405 177 390
+          C193 365 209 321 244 301 Q248 299 259 299
+          L291 297 Q302 299 308 296 Q317 298 327 295
+          Q341 294 355 274 Q369 253 391 245 Q414 232 433 211
+          C459 185 480 176 505 175 Q536 177 553 187
+          C574 200 588 223 600 240 Q612 260 606 291
+          Q624 284 635 275 L638 254 L630 233
+          Q622 235 625 226 Q625 222 623 216 L618 192
+          Q617 184 624 184 L622 177 Q620 153 619 130
+          L617 126 Q618 95 646 76 Q669 66 695 63
+          L701 61 Q718 62 730 69 L743 74 Q760 82 770 104
+          Q774 112 773 119 Q777 134 775 174
+          Q786 171 784 184 C784 197 780 206 780 215
+          Q783 227 770 224 Q768 240 764 253 Q764 266 767 286
+          Q774 289 778 296 C814 313 862 335 895 360
+          Q928 381 940 462 L958 580Z"/>
       </clipPath>
-      <clipPath id="sleeve-edge" clipPathUnits="objectBoundingBox">
-        <path d="M1 .22H.72C.66 .24 .58 .31 .514 .355C.45 .397 .414 .41 .394 .454C.277 .64 .194 .82 .127 1H1Z"/>
-      </clipPath>
+      <g id="sprig" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M37 68Q6 54 16 22M14 39Q8 31 5 29M19 54L24 42M29 63L31 55M14 33L21 23"/>
+        <path d="M16 23C14 17 20 10 25 7Q24 17 16 23ZM14 38Q3 36 2 24Q10 26 14 38ZM16 49Q5 47 4 38Q13 40 16 49ZM24 59Q14 61 10 52Q20 51 24 59ZM18 53C15 45 21 41 25 37Q25 47 18 53ZM27 62Q20 53 33 49Q33 55 27 62ZM14 34C15 26 21 23 25 21Q24 29 14 34Z"/>
+      </g>
+      <symbol id="crest" viewBox="0 0 98 77">
+        <use href="#sprig"/><use href="#sprig" transform="translate(98 0) scale(-1 1)"/>
+        <text x="29" y="46" font-family="Cormorant,serif" font-size="38" font-weight="400" fill="currentColor">К</text>
+        <text x="46" y="55" font-family="Cormorant,serif" font-size="38" font-weight="400" fill="currentColor">Н</text>
+        <path d="M49 65L52 69L49 73L46 69Z" fill="currentColor"/>
+      </symbol>
 <g id="leaf" stroke="currentColor" stroke-width=".92" fill="none" stroke-linecap="round">
  <path d="M0 0Q-10-10-4-25T0-44C11-34 16-14 0 0ZM0 0Q6-19 0-40"/>
  <path stroke-width=".6" d="M2-8L-4-19M3-14L9-25M3-19L-2-29M3-25L6-32M1-4L7-12"/>
@@ -80,6 +104,11 @@
   </svg>
   <main>
     <header class="cover" id="top">
+      <div class="botanical jasmine top" aria-hidden="true"></div>
+      <div class="botanical jasmine bottom" aria-hidden="true"></div>
+      <svg class="shoot shoot-a" aria-hidden="true" viewBox="0 0 210 430"><use href="#trail"/></svg>
+      <svg class="shoot shoot-b" aria-hidden="true" viewBox="0 0 210 430"><use href="#trail"/></svg>
+      <svg class="crest" aria-hidden="true" viewBox="0 0 98 77"><use href="#crest"/></svg>
       <h1 aria-label="Карлен и Наталья">
         <span data-display>Карлен</span>
         <svg class="amp" aria-hidden="true" viewBox="0 0 136 120" fill="currentColor">
@@ -87,10 +116,9 @@
         </svg>
         <span data-display>Наталья</span>
       </h1>
-      <div class="bouquet" aria-hidden="true"></div>
       <time datetime="2027-07-24" class="date-line">24.07.2027</time>
       <p class="eyebrow"><span data-display>Приглашение</span> <span data-display>на свадьбу</span></p>
-      <figure class="opening"><img src="assets/couple-cut.webp" width="1600" height="1328" alt="Карлен и Наталья" fetchpriority="high"></figure>
+      <svg class="divider" aria-hidden="true" viewBox="0 0 220 50"><use href="#garland"/></svg>
     </header>
 
     <div id="invitation">
@@ -190,7 +218,7 @@
       <div class="inner">
         <h2><span data-display>Увидимся</span> <span data-display>на свадьбе!</span></h2>
         <figure class="farewell">
-          <img src="assets/closing-cut.webp" width="1152" height="1152" alt="Карлен и Наталья" loading="lazy">
+          <img src="assets/portrait-wide.webp" width="1760" height="1080" alt="Карлен и Наталья" loading="lazy">
         </figure>
       </div>
     </footer>
