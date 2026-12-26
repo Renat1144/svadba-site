@@ -67,7 +67,6 @@ main{
  .greeting p,.details> .inner>p{margin-top:22px;line-height:1.65}
  .greeting{padding-bottom:38px}
  .date .rosette{top:12px}
- .closing .end-right{top:-8%}
 }
 .cover,.section,.greeting{position:relative}
 .section{padding:clamp(74px,8vw,124px) 0}
@@ -133,32 +132,47 @@ address{font-style:normal;text-shadow:0 1px 6px #28190e}
 .program time{font:500 clamp(23px,6vw,42px)/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums;display:block;padding:9px 0 10px 6%;border:1px solid var(--line);border-left:0;border-radius:0 50px 50px 0;color:var(--wine)}
 .program li span{font-size:clamp(15px,4vw,23px);line-height:1.35}
 .garden-west{width:min(32vw,420px);left:-9%;bottom:-38%;transform:rotate(13deg)}
-.closing{padding-bottom:0}
+/* Only the final illustration uses this ink, including the divider and outline flowers. */
+:root{--closing-ink:#744938}
+#closing-lines feFlood{flood-color:var(--closing-ink)}
+.closing{
+ width:min(100%,740px);margin-inline:auto;
+ padding:min(12vw,89px) 0 0;
+}
 .closing .inner{width:100%}
-.closing h2{width:90%;margin:auto}
-.farewell{position:relative;z-index:1;width:min(84%,590px);margin:clamp(52px,7vw,90px) auto 0}
-/* Let the paper grain cover the photograph and the flowers together. */
+.closing h2{width:90%;margin:auto;font-size:min(6.83vw,50.5px);color:#422c21}
+.closing h2 span[data-display]+span{margin-top:.31em}
+.closing .rosette,.closing .shoot{color:var(--closing-ink)}
+.closing .rosette{width:29%;opacity:.94}
+.closing .shoot-e{left:-3.8%;top:-2%;width:18.8%;opacity:.65}
+.closing .botanical{filter:url(#closing-lines);mix-blend-mode:normal;opacity:.89}
+.closing .end-left{left:-8.5%;top:30.3%;width:49%}
+.closing .end-right{right:-13%;top:-10.6%;width:39.5%;transform:rotate(180deg)}
+.closing .end-spray{
+ right:-12%;bottom:-12%;width:35%;transform:scaleX(-1) rotate(13deg);
+ -webkit-mask-image:linear-gradient(transparent 8%,black 31%);
+ mask-image:linear-gradient(transparent 8%,black 31%);
+}
+.farewell{
+ position:relative;z-index:1;width:93%;margin:11.6% auto 0;
+ --blossom:url("assets/ivory-spray.webp");
+}
 .farewell img{
  filter:url(#portrait-tone);
  -webkit-mask:var(--portrait-mask) center / 100% 100% no-repeat;
  mask:var(--portrait-mask) center / 100% 100% no-repeat;
 }
-.farewell{--blossom:url("assets/ivory-spray.webp")}
 .farewell::before,.farewell::after{
  content:"";position:absolute;z-index:2;pointer-events:none;
- background:var(--blossom) center/contain no-repeat;
- aspect-ratio:2;filter:url(#wine-ink) blur(clamp(1.05px,.32vw,2.1px)) brightness(.96);
+ background:var(--blossom) center/contain no-repeat;aspect-ratio:2;
+ filter:url(#closing-bloom) blur(clamp(.65px,.21vw,1.55px));
 }
-.farewell::before{left:-13%;width:43%;bottom:-10%;transform:scaleX(-1) rotate(-8deg)}
-.farewell::after{right:-12%;width:46%;bottom:-9%;transform:rotate(-5deg)}
-.closing .end-spray{width:min(30vw,302px);right:calc(50% - 275px - min(22vw,255px));bottom:-14%;transform:scaleX(-1) rotate(12deg)}
-@media(min-width:701px){
- .closing .end-left{left:calc(50% - 235px - min(25vw,285px));width:min(36vw,410px)}
- .closing .end-right{right:calc(50% - 225px - min(26vw,325px));top:-7%;bottom:auto;width:min(26vw,305px);transform:rotate(178deg)}
+.farewell::before{left:-17%;width:50%;bottom:-17%;transform:scaleX(-1) rotate(7deg)}
+.farewell::after{right:-10%;width:56%;bottom:-18%;transform:rotate(-7deg)}
+@media(min-width:741px){
+ .closing .end-right{right:-15%}
+ .closing .shoot-e{left:-6%}
 }
-/* Keep the lily below the title, aligned to the top of the 1760 × 1080 portrait. */
-.end-left{top:calc(100% - min(51.5vw,362px) - clamp(32px,5vw,68px))}
-.end-right{top:-12%;right:-10%;width:min(34vw,420px);transform:rotate(175deg)}
 @media(max-width:700px){
  body{font-size:16px}
 
@@ -167,14 +181,10 @@ address{font-style:normal;text-shadow:0 1px 6px #28190e}
  .date-flower.twin{top:-17%;bottom:auto;right:-11%}
  .garden-west{width:37vw}
  .wishes-flower{width:47vw}
- .end-left{width:51vw;left:-11%}
- .closing .end-spray{width:34vw;right:-16%;bottom:-4%}
- .end-right{width:37vw;right:-17%}
  .rosette{width:clamp(124px,28vw,175px)}
  .greeting p,.details>.inner>p{text-align:center;text-wrap:balance}
  .shoot{top:0;width:22vw}
  .program li{padding-block:14px}
- .closing{padding-top:70px}
 }
 @media(min-width:950px){
  .venue .inner{text-align:left;width:min(84%,1050px)}

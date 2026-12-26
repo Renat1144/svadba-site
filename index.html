@@ -13,7 +13,7 @@
       history.replaceState(history.state, '', location.href.split('#')[0]);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=garden-ink26">
+  <link rel="stylesheet" href="style.css?v=print26">
   <script src="invitation.js?v=latin25" defer></script>
 </head>
 <body>
@@ -72,13 +72,39 @@
  <use href="#flower" transform="translate(110 25) scale(.84)"/>
 </symbol>
 
-      <!-- Tone the original RGB photograph without altering the silhouette. -->
-      <filter id="portrait-tone" color-interpolation-filters="sRGB">
+      <!-- The footer uses one ink for the botanical drawings and the divider. -->
+      <filter id="closing-lines" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="
-          .845 .065 .015 0 .088
-          .026 .887 .017 0 .049
-          .020 .057 .817 0 .034
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
+          -.292 -.979 -.099 1.343 0" result="lines"/>
+        <feFlood flood-color="#744938" result="ink"/>
+        <feComposite in="ink" in2="lines" operator="in"/>
+      </filter>
+      <filter id="closing-bloom" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          .140 .470 .050 0 .337
+          .160 .538 .056 0 .175
+          .161 .541 .056 0 .100
           0 0 0 1 0"/>
+      </filter>
+      <!-- Print finish on the original portrait. The external alpha mask stays unchanged. -->
+      <filter id="portrait-tone" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation=".65" result="soft"/>
+        <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.44" k3="-.44" result="detail"/>
+        <feColorMatrix in="detail" type="matrix" values="
+          .934 .020 .010 0 .111
+          .042 .941 .025 0 .042
+          .031 .096 .840 0 .023
+          0 0 0 1 0" result="warm"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" seed="23" result="fibres"/>
+        <feColorMatrix in="fibres" type="matrix" values="
+          1 0 0 0 0
+          1 0 0 0 0
+          1 0 0 0 0
+          0 0 0 0 1" result="grain"/>
+        <feComposite in="warm" in2="grain" operator="arithmetic" k2="1" k3=".175" k4="-.0875"/>
       </filter>
       <filter id="wine-ink" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values=".127 .430 .043 0 .400  .18 .605 .065 0 .150  .18 .605 .065 0 .150  0 0 0 1 0"/>
