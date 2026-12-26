@@ -92,14 +92,27 @@ function addressMode(guest){
 }
 
 const dressCode=document.getElementById('dress-code');
+// Save the original wording so switching links restores the couple's version.
+const wishes=Array.from(document.querySelectorAll('[data-wish]'),node=>({
+ node, key:node.dataset.wish, original:node.textContent
+}));
 const copyByMode={
- group:{withGuest:'вами',presence:'Ваше',dress:dressCode.textContent},
+ group:{withGuest:'вами',presence:'Ваше',dress:dressCode.textContent,wishes:{}},
  formal:{
   withGuest:'Вами',presence:'Ваше',
+  wishes:{
+   flowers:'Не дарите нам цветы — они, скорее всего, не переживут этот вечер. А вот Ваши тёплые пожелания мы сохраним в памяти надолго!',
+   white:'Просим Вас оставить белый цвет для невесты. Любые другие оттенки будут прекрасным выбором для Вашего праздничного образа.'
+  },
   dress:'Мы очень ждём и готовимся к нашему незабываемому дню! Поддержите нас Вашей улыбкой и тёплой атмосферой, а также красивым и праздничным нарядом. Будем рады, если Вы присоединитесь к коктейльному дресс-коду.'
  },
  casual:{
   withGuest:'тобой',presence:'Твоё',
+  wishes:{
+   flowers:'Не дари нам цветы — они, скорее всего, не переживут этот вечер. А вот твои тёплые пожелания мы сохраним в памяти надолго!',
+   white:'Просим оставить белый цвет для невесты. Любые другие оттенки будут прекрасным выбором для твоего праздничного образа.',
+   party:'Приходи с улыбкой и хорошим настроением! Не стесняйся танцевать, веселиться и быть собой. Давай вместе сделаем этот вечер ярким и атмосферным.'
+  },
   dress:'Мы очень ждём и готовимся к нашему незабываемому дню! Поддержи нас своей улыбкой и тёплой атмосферой, а также красивыми и праздничными нарядами. Будем рады, если ты присоединишься к коктейльному дресс-коду.'
  }
 };
@@ -109,6 +122,7 @@ function greet(){
  document.getElementById('with-guest').textContent=copy.withGuest;
  document.getElementById('your-presence').textContent=copy.presence;
  dressCode.textContent=copy.dress;
+ for(const {node,key,original} of wishes)node.textContent=copy.wishes[key]??original;
  const title=document.getElementById('salute');
  title.textContent=guest?.salute||'Дорогие';
  drawTitle(title);
