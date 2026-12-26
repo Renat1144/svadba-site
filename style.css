@@ -145,14 +145,15 @@ address{font-style:normal;text-shadow:0 1px 6px #28190e}
 }
 .farewell::before{left:-13%;width:43%;bottom:-10%;transform:scaleX(-1) rotate(-8deg)}
 .farewell::after{right:-12%;width:46%;bottom:-9%;transform:rotate(-5deg)}
-.closing .end-spray{width:min(30vw,340px);right:calc(50% - 275px - min(22vw,255px));bottom:-11%;transform:scaleX(-1) rotate(12deg)}
+.closing .end-spray{width:min(30vw,302px);right:calc(50% - 275px - min(22vw,255px));bottom:-14%;transform:scaleX(-1) rotate(12deg)}
 .closing .end-left,.closing .end-right,.closing .end-spray{opacity:.94}
 .closing .shoot-e{opacity:.48}
 @media(min-width:701px){
- .closing .end-left{left:calc(50% - 235px - min(28vw,325px));bottom:-17%;width:min(36vw,460px)}
+ .closing .end-left{left:calc(50% - 235px - min(25vw,285px));width:min(36vw,410px)}
  .closing .end-right{right:calc(50% - 225px - min(26vw,325px));top:-7%;bottom:auto;width:min(26vw,305px);transform:rotate(178deg)}
 }
-.end-left{bottom:-12%;left:-8%;width:min(45vw,540px)}
+/* Keep the lily below the title, aligned to the top of the 1760 × 1080 portrait. */
+.end-left{top:calc(100% - min(51.5vw,362px) - clamp(32px,5vw,68px))}
 .end-right{top:-12%;right:-10%;width:min(34vw,420px);transform:rotate(175deg)}
 @media(max-width:700px){
  body{font-size:16px}
@@ -162,9 +163,9 @@ address{font-style:normal;text-shadow:0 1px 6px #28190e}
  .date-flower.twin{top:-17%;bottom:auto;right:-11%}
  .garden-west{width:37vw}
  .wishes-flower{width:47vw}
- .end-left{width:52vw;bottom:2%;left:-11%}
+ .end-left{width:51vw;left:-11%}
  .closing .end-spray{width:34vw;right:-16%;bottom:-4%}
- .end-right{width:37vw;right:-15%}
+ .end-right{width:37vw;right:-17%}
  .rosette{width:clamp(124px,28vw,175px)}
  .greeting p,.details>.inner>p{text-align:center;text-wrap:balance}
  .shoot{top:0;width:22vw}
