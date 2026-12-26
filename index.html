@@ -13,13 +13,15 @@
       history.replaceState(history.state, '', location.href.split('#')[0]);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=stable26">
+  <link rel="stylesheet" href="style.css?v=wine-fast26">
+  <link rel="preload" href="assets/fonts/cormorantgaramond-ru.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/jasmine-mask.webp" as="image" crossorigin>
   <script src="invitation.js?v=latin25" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <g id="sprig" color="var(--floral)" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round">
+      <g id="sprig" color="var(--wine)" fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round">
         <path d="M37 68Q6 54 16 22M14 39Q8 31 5 29M19 54L24 42M29 63L31 55M14 33L21 23"/>
         <path d="M16 23C14 17 20 10 25 7Q24 17 16 23ZM14 38Q3 36 2 24Q10 26 14 38ZM16 49Q5 47 4 38Q13 40 16 49ZM24 59Q14 61 10 52Q20 51 24 59ZM18 53C15 45 21 41 25 37Q25 47 18 53ZM27 62Q20 53 33 49Q33 55 27 62ZM14 34C15 26 21 23 25 21Q24 29 14 34Z"/>
       </g>
@@ -72,22 +74,16 @@
  <use href="#flower" transform="translate(110 25) scale(.84)"/>
 </symbol>
 
-      <!-- The footer uses one ink for the botanical drawings and the divider. -->
-      <filter id="closing-lines" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-          0 0 0 0 0
-          0 0 0 0 0
-          0 0 0 0 0
-          -.292 -.979 -.099 1.343 0" result="lines"/>
-        <feFlood flood-color="#744938" result="ink"/>
-        <feComposite in="ink" in2="lines" operator="in"/>
-      </filter>
+      <!-- Preserve light petal detail over the dark clothing. -->
       <filter id="closing-bloom" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="
-          .140 .470 .050 0 .337
-          .160 .538 .056 0 .175
-          .161 .541 .056 0 .100
-          0 0 0 1 0"/>
+        <feFlood result="wine"/>
+        <feComposite in="wine" in2="SourceAlpha" operator="in" result="base"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="
+          0 0 0 0 .99
+          0 0 0 0 .90
+          0 0 0 0 .83
+          .22 .74 .075 0 -.19" result="lights"/>
+        <feComposite in="lights" in2="base" operator="atop"/>
       </filter>
       <!-- Print finish on the original portrait. The external alpha mask stays unchanged. -->
       <filter id="portrait-tone" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -105,9 +101,6 @@
           1 0 0 0 0
           0 0 0 0 1" result="grain"/>
         <feComposite in="warm" in2="grain" operator="arithmetic" k1="-.19" k2="1.095" k3=".204" k4="-.102"/>
-      </filter>
-      <filter id="wine-ink" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values=".127 .430 .043 0 .400  .18 .605 .065 0 .150  .18 .605 .065 0 .150  0 0 0 1 0"/>
       </filter>
 
       <symbol id="bud" viewBox="0 0 60 40">
@@ -235,7 +228,7 @@
         <figure class="farewell">
           <picture>
             <source media="(min-width:741px) and (hover:hover)" srcset="assets/portrait-wide.webp">
-            <img src="assets/portrait-mobile.webp" width="1760" height="1080" alt="Карлен и Наталья" loading="eager">
+            <img src="assets/portrait-mobile.webp" width="1760" height="1080" alt="Карлен и Наталья" loading="eager" fetchpriority="low" decoding="async">
           </picture>
         </figure>
       </div>
