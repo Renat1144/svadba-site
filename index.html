@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf8ef">
+  <meta name="theme-color" content="#f5e8d8">
   <meta name="robots" content="noindex,nofollow">
   <title>Карлен и Наталья · 24 июля 2027 · Приглашение на свадьбу</title>
   <script>
@@ -13,7 +13,7 @@
       history.replaceState(history.state, '', location.href.split('#')[0]);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=garden26b">
+  <link rel="stylesheet" href="style.css?v=ivory26">
   <script src="invitation.js?v=latin25" defer></script>
 </head>
 <body>
@@ -92,8 +92,16 @@
  <use href="#flower" transform="translate(110 25) scale(.84)"/>
 </symbol>
 
+      <!-- Tone the original RGB photograph without altering the silhouette. -->
+      <filter id="portrait-tone" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          .845 .065 .015 0 .088
+          .026 .887 .017 0 .049
+          .020 .057 .817 0 .034
+          0 0 0 1 0"/>
+      </filter>
       <filter id="wine-ink" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values=".127 .430 .043 0 .400  .18 .605 .065 0 .150  .18 .605 .065 0 .150  0 0 0 1 0"/>
+        <feColorMatrix type="matrix" values=".153 .515 .052 0 .280  .180 .607 .063 0 .150  .193 .649 .068 0 .090  0 0 0 1 0"/>
       </filter>
 
       <symbol id="bud" viewBox="0 0 60 40">
@@ -215,6 +223,7 @@
 <svg class="rosette" aria-hidden="true" viewBox="0 0 220 50"><use href="#garland"/></svg><svg class="shoot shoot-e" aria-hidden="true" viewBox="0 0 210 430"><use href="#trail"/></svg>
       <div class="botanical lily end-left" aria-hidden="true"></div>
       <div class="botanical jasmine end-right" aria-hidden="true"></div>
+      <div class="botanical jasmine end-spray" aria-hidden="true"></div>
       <div class="inner">
         <h2><span data-display>Увидимся</span> <span data-display>на свадьбе!</span></h2>
         <figure class="farewell">

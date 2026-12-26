@@ -2,11 +2,11 @@
 @font-face{font-family:Vibes;src:url("assets/fonts/greatvibes.woff") format("woff");font-display:swap}
 @font-face{font-family:Manrope;src:url("assets/fonts/manrope.woff") format("woff");font-weight:200 800;font-display:swap}
 :root{
-  --paper:#faf8f1;
-  --ink:#2e2221;
-  --wine:#4d1312;
+  --paper:#faefe5;
+  --ink:#402b20;
+  --wine:#622f22;
   --line:color-mix(in srgb,var(--wine) 55%,transparent);
-  --light:#f4e8e2;
+  --light:#f1e0cf;
   --serif:Cormorant,'Times New Roman',serif;
   --script:Vibes,'Snell Roundhand',cursive;
 }
@@ -19,7 +19,7 @@ main{position:relative;overflow:clip;isolation:isolate}
 main::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
   background:url("assets/paper.webp") repeat center top / 700px;
-  opacity:.64;mix-blend-mode:multiply;
+  opacity:.62;mix-blend-mode:multiply;
 }
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:2px solid currentColor;outline-offset:6px}
@@ -28,19 +28,19 @@ svg{display:block}
 .botanical{
   position:absolute;aspect-ratio:2/3;
   background:var(--art) center/contain no-repeat;mix-blend-mode:multiply;filter:contrast(1.14) url(#wine-ink);
-  z-index:-1;pointer-events:none;user-select:none;opacity:.73;
+  z-index:-1;pointer-events:none;user-select:none;opacity:.81;
 }
 .lily{--art:url("assets/lily.webp")}
 :root{--spray:url("assets/jasmine.webp")} .jasmine{--art:var(--spray)}
 /* One paper surface, with illustrations crossing section boundaries. */
 main{
  background:
- radial-gradient(ellipse 42% 12% at 0% 12%,#b86e601c,transparent),
- radial-gradient(ellipse 41% 14% at 98% 22%,#bb71561a,transparent),
- radial-gradient(ellipse 48% 13% at 8% 44%,#d1a28320,transparent),
- radial-gradient(ellipse 48% 14% at 100% 63%,#b96d601a,transparent),
- radial-gradient(ellipse 40% 14% at 0% 81%,#cb86771c,transparent),
- radial-gradient(ellipse 44% 15% at 94% 97%,#d1a28326,transparent),
+ radial-gradient(ellipse 42% 12% at 0% 12%,#b9794010,transparent),
+ radial-gradient(ellipse 41% 14% at 98% 22%,#bc7a4211,transparent),
+ radial-gradient(ellipse 48% 13% at 8% 44%,#bc8b5a15,transparent),
+ radial-gradient(ellipse 48% 14% at 100% 63%,#ba784610,transparent),
+ radial-gradient(ellipse 40% 14% at 0% 81%,#c4865012,transparent),
+ radial-gradient(ellipse 44% 15% at 94% 97%,#c68e5312,transparent),
  var(--paper);
 }
 /* Greeting and guest wishes */
@@ -51,7 +51,7 @@ main{
 .wishes-flower{top:-12%;right:-6%;width:min(32vw,460px);transform:rotate(196deg);opacity:.54}
 .wishes{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin:38px auto 0}
 .wishes li{padding:0 clamp(16px,2vw,34px)}
-.wishes li+li{border-left:1px solid #4d131237}
+.wishes li+li{border-left:1px solid #622f2237}
 .wishes svg{width:55px;margin:auto;color:var(--wine);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .wishes p{margin:18px auto 0;font-size:clamp(16px,1.3vw,18px);line-height:1.65;text-wrap:pretty}
 @media(max-width:900px){
@@ -115,16 +115,17 @@ h1 span:last-child{transform:translateY(.43em)}
 .countdown b{display:flex;justify-content:center;gap:2px;font:400 clamp(21px,6.6vw,46px)/1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
 .countdown i{font-style:normal;color:var(--paper);background:var(--wine);border-radius:50px;min-width:.98em;padding:.44em 0}
 .countdown small{display:block;font-size:clamp(11px,2.7vw,15px);margin-top:8px}
-.venue{isolation:isolate;overflow:hidden;color:var(--paper);background:#281f1b;padding:clamp(64px,8vw,134px) 0}
+.venue{isolation:isolate;overflow:hidden;color:var(--paper);background:#352317;padding:clamp(64px,8vw,134px) 0}
 .venue .botanical,.venue .shoot,.venue .rosette{display:none}
 .venue .estate,.venue:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.venue:before{content:'';background:linear-gradient(160deg,#1d1313b8,#291c1973 50%,#1d1011cf);z-index:-1}
-.venue h3{margin:36px 0 20px;font:500 clamp(26px,6.6vw,46px)/1.14 var(--serif);text-shadow:0 1px 6px #241515}
-address{font-style:normal;text-shadow:0 1px 6px #241515}
+.venue .estate{filter:sepia(.19) saturate(.86) brightness(.94)}
+.venue:before{content:'';background:linear-gradient(160deg,#26170fb8,#32201275 50%,#241509cf);z-index:-1}
+.venue h3{margin:36px 0 20px;font:500 clamp(26px,6.6vw,46px)/1.14 var(--serif);text-shadow:0 1px 6px #28190e}
+address{font-style:normal;text-shadow:0 1px 6px #28190e}
 .map{display:inline-block;background:var(--paper);color:var(--wine);text-transform:uppercase;font-size:clamp(13px,3.3vw,16px);letter-spacing:.045em;font-weight:600;margin-top:38px;padding:17px 36px;border-radius:48px}
-.map:hover{background:#f3dfd2}
+.map:hover{background:#ebd2bc}
 .program ol{margin:38px auto 0;padding:0;max-width:620px}
-.program li{display:grid;grid-template-columns:26% auto 13%;align-items:center;gap:5%;text-align:left;padding-block:19px;border-bottom:1px solid #4d131238}
+.program li{display:grid;grid-template-columns:26% auto 13%;align-items:center;gap:5%;text-align:left;padding-block:19px;border-bottom:1px solid #622f2238}
 .program li:last-child{border:0}
 .program li svg{width:100%;max-width:56px;justify-self:end;color:var(--wine);fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 .program time{font:500 clamp(23px,6vw,42px)/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums;display:block;padding:9px 0 10px 6%;border:1px solid var(--line);border-left:0;border-radius:0 50px 50px 0;color:var(--wine)}
@@ -133,11 +134,23 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
 .closing{padding-bottom:0}
 .closing .inner{width:100%}
 .closing h2{width:90%;margin:auto}
-.farewell{position:relative;z-index:6;width:min(84%,590px);margin:clamp(52px,7vw,90px) auto 0}
-.farewell img{clip-path:url(#portrait-outline)}
+.farewell{position:relative;z-index:1;width:min(84%,590px);margin:clamp(52px,7vw,90px) auto 0}
+/* Let the paper grain cover the photograph and the flowers together. */
+.farewell img{clip-path:url(#portrait-outline);filter:url(#portrait-tone)}
+.farewell{--blossom:url("assets/ivory-spray.webp")}
+.farewell::before,.farewell::after{
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ background:var(--blossom) center/contain no-repeat;
+ aspect-ratio:2;filter:blur(clamp(1.05px,.32vw,2.1px)) brightness(.96);
+}
+.farewell::before{left:-13%;width:43%;bottom:-10%;transform:scaleX(-1) rotate(-8deg)}
+.farewell::after{right:-12%;width:46%;bottom:-9%;transform:rotate(-5deg)}
+.closing .end-spray{width:min(30vw,340px);right:calc(50% - 275px - min(22vw,255px));bottom:-11%;transform:scaleX(-1) rotate(12deg)}
+.closing .end-left,.closing .end-right,.closing .end-spray{opacity:.94}
+.closing .shoot-e{opacity:.48}
 @media(min-width:701px){
- .closing .end-left{left:calc(50% - 360px - min(29vw,350px));bottom:-17%;width:min(36vw,460px)}
- .closing .end-right{right:calc(50% - 340px - min(22vw,280px));top:auto;bottom:-6%;width:min(32vw,420px);transform:rotate(-12deg)}
+ .closing .end-left{left:calc(50% - 235px - min(28vw,325px));bottom:-17%;width:min(36vw,460px)}
+ .closing .end-right{right:calc(50% - 225px - min(26vw,325px));top:-7%;bottom:auto;width:min(26vw,305px);transform:rotate(178deg)}
 }
 .end-left{bottom:-12%;left:-8%;width:min(45vw,540px)}
 .end-right{top:-12%;right:-10%;width:min(34vw,420px);transform:rotate(175deg)}
@@ -149,8 +162,9 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
  .date-flower.twin{top:-17%;bottom:auto;right:-11%}
  .garden-west{width:37vw}
  .wishes-flower{width:47vw}
- .end-left{width:52vw}
- .end-right{width:39vw}
+ .end-left{width:52vw;bottom:2%;left:-11%}
+ .closing .end-spray{width:34vw;right:-16%;bottom:-4%}
+ .end-right{width:37vw;right:-15%}
  .rosette{width:clamp(124px,28vw,175px)}
  .greeting p,.details>.inner>p{text-align:center;text-wrap:balance}
  .shoot{top:0;width:22vw}
@@ -160,6 +174,6 @@ address{font-style:normal;text-shadow:0 1px 6px #241515}
 @media(min-width:950px){
  .venue .inner{text-align:left;width:min(84%,1050px)}
  .venue [data-display] svg{margin-left:0}
- .venue:before{background:linear-gradient(90deg,#211314da, #1d151583 53%,#23121417)}
+ .venue:before{background:linear-gradient(90deg,#29180eda, #29180c83 53%,#301a0a23)}
 }
 @media(prefers-reduced-motion:no-preference){.reveal{animation:appear .72s ease-out}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}}
