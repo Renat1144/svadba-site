@@ -157,13 +157,17 @@ address{font-style:normal;text-shadow:0 1px 6px #28190e}
  position:relative;z-index:1;width:93%;margin:11.6% auto 0;
  --blossom:url("assets/ivory-spray.webp");
 }
-.farewell img{
- filter:url(#portrait-tone);
- -webkit-mask:var(--portrait-mask) center / 100% 100% no-repeat;
- mask:var(--portrait-mask) center / 100% 100% no-repeat;
+/* Touch screens get a pre-rendered transparent portrait, including in landscape. */
+.farewell picture{display:block}
+@media not all and (min-width:741px) and (hover:hover){
+ .closing .inner.reveal{animation:none}
 }
-@media(max-width:740px){
- .farewell img{filter:url(#portrait-mobile)}
+@media(min-width:741px) and (hover:hover){
+ .farewell img{
+  filter:url(#portrait-tone);
+  -webkit-mask:var(--portrait-mask) center / 100% 100% no-repeat;
+  mask:var(--portrait-mask) center / 100% 100% no-repeat;
+ }
 }
 .farewell::before,.farewell::after{
  content:"";position:absolute;z-index:2;pointer-events:none;
