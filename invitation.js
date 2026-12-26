@@ -80,8 +80,35 @@ function drawTitle(node) {
  label.textContent=node.textContent;
  node.replaceChildren(label,svg);
 }
+// Use the decoded name for both link formats. Numeric keys keep names out of the public script.
+const casualKeys=new Set([
+ 41086217, 374657864, 822952751, 909846989, 939890748, 1500713179, 1844011146, 2591091513, 4129524966
+]);
+function addressMode(guest){
+ if(!guest || guest.salute==='Дорогие')return 'group';
+ let key=2166136261;
+ for(const char of guest.name)key=Math.imul(key^char.charCodeAt(0),16777619)>>>0;
+ return casualKeys.has(key)?'casual':'formal';
+}
+
+const dressCode=document.getElementById('dress-code');
+const copyByMode={
+ group:{withGuest:'вами',presence:'Ваше',dress:dressCode.textContent},
+ formal:{
+  withGuest:'Вами',presence:'Ваше',
+  dress:'Мы очень ждём и готовимся к нашему незабываемому дню! Поддержите нас Вашей улыбкой и тёплой атмосферой, а также красивым и праздничным нарядом. Будем рады, если Вы присоединитесь к коктейльному дресс-коду.'
+ },
+ casual:{
+  withGuest:'тобой',presence:'Твоё',
+  dress:'Мы очень ждём и готовимся к нашему незабываемому дню! Поддержи нас своей улыбкой и тёплой атмосферой, а также красивыми и праздничными нарядами. Будем рады, если ты присоединишься к коктейльному дресс-коду.'
+ }
+};
 function greet(){
  const guest=guestFromHash(location.hash);
+ const copy=copyByMode[addressMode(guest)];
+ document.getElementById('with-guest').textContent=copy.withGuest;
+ document.getElementById('your-presence').textContent=copy.presence;
+ dressCode.textContent=copy.dress;
  const title=document.getElementById('salute');
  title.textContent=guest?.salute||'Дорогие';
  drawTitle(title);
