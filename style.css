@@ -162,6 +162,9 @@ address{font-style:normal;text-shadow:0 1px 6px #28190e}
  -webkit-mask:var(--portrait-mask) center / 100% 100% no-repeat;
  mask:var(--portrait-mask) center / 100% 100% no-repeat;
 }
+@media(max-width:740px){
+ .farewell img{filter:url(#portrait-mobile)}
+}
 .farewell::before,.farewell::after{
  content:"";position:absolute;z-index:2;pointer-events:none;
  background:var(--blossom) center/contain no-repeat;aspect-ratio:2;

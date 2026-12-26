@@ -13,7 +13,7 @@
       history.replaceState(history.state, '', location.href.split('#')[0]);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=print26b">
+  <link rel="stylesheet" href="style.css?v=hair26">
   <script src="invitation.js?v=latin25" defer></script>
 </head>
 <body>
@@ -105,6 +105,37 @@
           1 0 0 0 0
           0 0 0 0 1" result="grain"/>
         <feComposite in="warm" in2="grain" operator="arithmetic" k1="-.19" k2="1.095" k3=".204" k4="-.102"/>
+      </filter>
+      <filter id="portrait-mobile" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation=".65" result="soft"/>
+        <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.44" k3="-.44" result="detail"/>
+        <feColorMatrix in="detail" type="matrix" values="
+          .934 .020 .010 0 .111
+          .042 .941 .025 0 .042
+          .031 .096 .840 0 .023
+          0 0 0 1 0" result="warm"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" seed="23" result="fibres"/>
+        <feColorMatrix in="fibres" type="matrix" values="
+          1 0 0 0 0
+          1 0 0 0 0
+          1 0 0 0 0
+          0 0 0 0 1" result="grain"/>
+        <feComposite in="warm" in2="grain" operator="arithmetic" k1="-.19" k2="1.095" k3=".204" k4="-.102" result="print"/>
+        <!-- Restore clean detail only around the hair. Feather the selection, never the photograph. -->
+        <feFlood x="14%" y="17%" width="44%" height="55%" result="crown"/>
+        <feFlood x="27%" y="56%" width="16%" height="44%" result="ends"/>
+        <feComposite in="crown" in2="ends" operator="over" result="hair"/>
+        <feGaussianBlur in="hair" x="0%" y="0%" width="100%" height="100%" stdDeviation="10" result="feather"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
+          -3.4 0 0 0 1.9" result="darkStrands"/>
+        <feGaussianBlur in="darkStrands" stdDeviation="1.5" result="strandMask"/>
+        <feComposite in="feather" in2="strandMask" operator="in" result="selection"/>
+        <feConvolveMatrix in="warm" order="3" kernelMatrix="0 -.08 0  -.08 1.32 -.08  0 -.08 0" divisor="1" preserveAlpha="true" result="clarity"/>
+        <feComposite in="clarity" in2="selection" operator="in" result="clean"/>
+        <feComposite in="clean" in2="print" operator="over"/>
       </filter>
       <filter id="wine-ink" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values=".127 .430 .043 0 .400  .18 .605 .065 0 .150  .18 .605 .065 0 .150  0 0 0 1 0"/>
